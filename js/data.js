@@ -1,0 +1,142 @@
+// Edit your projects here.
+// Media lives in assets/projects/<slug>/ and is listed in MEDIA below.
+const D = slug => `assets/projects/${slug}/`;
+// img = poster, video = demo (autoplays when on screen), shots = extra videos/images
+const MEDIA = {
+  "market-intel":   { img: "pickleball.jpg", video: "pickleball.mp4", shots: [] },
+  "padel-intel":    { img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "reclub-hosts":   { img: "demo.jpg", video: "demo.mp4", shots: [], download: "reclub_host_dataset.xlsx" },
+  "bd-calendar":    { img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "attendance-bot": { img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "noa-procurement":{ img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "wfh-wiki":       { img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "hr-onboarding":  { img: "demo.jpg", video: "demo.mp4", shots: [] },
+  "smartsched":     { img: "p8.svg", shots: [] }
+};
+
+// card = caption on the illustrated carousel card
+// goal / features / tags(tools) show on the Work page; problem / solution / impact on the case page
+const P = o => {
+  const m = MEDIA[o.slug], f = x => x ? D(o.slug) + x : "";
+  return { ...o, download: f(m.download), img: f(m.img), video: f(m.video), shots: m.shots.map(f) };
+};
+const INTERN = "AI Automation Intern";
+
+const PROJECTS = [
+  P({ slug: "market-intel", title: "Market Intel · Pickleball", role: INTERN, timeline: "Oct – Nov 2026",
+    card: ["Where PSC stands", "against 8 competitors"],
+    line: "See how full PSC courts are against 8 pickleball competitors, by day, week or month.",
+    goal: "Give management one place to compare PSC court use and market news with competitor venues.",
+    features: ["Playwright bots fetch court schedules from Courtsite, BookandGo, FirstShot and Playa on a schedule",
+      "Utilisation split into organic, programmed and closed hours, by day, week and month",
+      "Revenue matched booking by booking to the PlayByPoint report, so refunds are caught",
+      "AI-filtered news bot (Google EN/MS + Bing) with duplicate checks, shown as cards",
+      "Monthly Market Intel report emailed to management"],
+    tags: ["Python", "Playwright", "PostgreSQL", "FastAPI", "React", "LLM"],
+    problem: "Competitor court usage, prices and market news were scattered across many booking sites.",
+    solution: "Scheduled scrapers feed a utilisation dashboard, with an AI news feed and a monthly email report.",
+    impact: ["8 competitors tracked", "AI news feed", "Monthly report email"] }),
+
+  P({ slug: "padel-intel", title: "Market Intel · Padel", role: INTERN, timeline: "Nov 2026",
+    card: ["Padel prices compared", "weekday vs weekend"],
+    line: "Extended Market Intel to padel: prices, court use and offers across 7 venues.",
+    goal: "Track the growing padel market the same way as pickleball, so management can price and plan with real data.",
+    features: ["5 new venue scrapers (Playtomic, Padelground, Circadian, Joy Division, ASCARO) collecting prices, court use and offers",
+      "Bots log in again by themselves when a session drops",
+      "Data layer split by sport, handling venues that open only part of the day",
+      "Padel tab with weekday and weekend price splits and venue logos"],
+    tags: ["Python", "Playwright", "PostgreSQL", "FastAPI", "React"],
+    problem: "Padel venues use different booking platforms, prices and opening hours, so comparing them by hand was slow.",
+    solution: "New scrapers and a sport-aware data layer feed a dedicated padel tab in Market Intel.",
+    impact: ["5 new scrapers", "Weekday vs weekend prices", "Auto re-login"] }),
+
+  P({ slug: "reclub-hosts", title: "Reclub Host Dataset", role: INTERN, timeline: "Oct – Nov 2026",
+    card: ["305 clubs mapped", "KL & Selangor hosts ranked"],
+    line: "A crawler that mapped 305 pickleball clubs across KL and Selangor.",
+    goal: "Find which community hosts are worth approaching for partnerships, and which venues they use.",
+    features: ["Crawls Reclub state, area and club pages automatically",
+      "Saves each run to SQLite and CSV with a timestamped copy",
+      "Ranks hosts by members, sessions and total players",
+      "Exports a ready-to-read Excel with summary insights per state"],
+    tags: ["Python", "requests", "SQLite", "CSV", "Excel"],
+    problem: "There was no clear view of who runs community pickleball sessions, or where they play.",
+    solution: "A crawler builds a structured dataset of clubs, hosts and sessions, then ranks them in an Excel summary.",
+    impact: ["305 clubs", "2 states", "Auto Excel export"] }),
+
+  P({ slug: "bd-calendar", title: "BD Event Calendar", role: INTERN, timeline: "Oct 2026",
+    card: ["5 systems, 1 calendar", "live availability for BD"],
+    line: "Five booking systems in one live calendar.",
+    goal: "Give the BD team and partner Ecopia one live view of event availability across 4 venues.",
+    features: ["Sync bot pulls PlayByPoint, PSC Events Calendar, Mindbody, NOA Google Calendar and NOA Functions Tracker",
+      "Everything lands in one database and one React calendar",
+      "Role-based access for internal staff and partners",
+      "Start date and days-back inputs to re-pull past bookings"],
+    tags: ["Python", "Playwright", "PostgreSQL", "Google Calendar API", "React"],
+    problem: "Event bookings were spread across five systems, so checking availability took many tabs.",
+    solution: "A scheduled sync bot merges all five sources into one calendar with role-based access.",
+    impact: ["5 sources", "4 venues", "Shared with partner"] }),
+
+  P({ slug: "attendance-bot", title: "PBP Attendance Bot", role: INTERN, timeline: "Sep – Oct 2026",
+    card: ["72h early warning", "low programmes flagged"],
+    line: "Programme attendance alerts in Google Chat, 72 hours ahead.",
+    goal: "Warn Ops early when programmes are under-booked, so they can act in time.",
+    features: ["Checks PlayByPoint sessions 72 hours ahead against Ops thresholds",
+      "Posts a clear Google Chat digest of programmes below threshold",
+      "Automatic retries, with every run saved to PostgreSQL",
+      "Runs from the Scheduler as a containerised job"],
+    tags: ["Python", "PostgreSQL", "Google Chat", "Docker", "Cloud Run"],
+    problem: "Programme attendance had to be checked by hand, often too late to fix.",
+    solution: "A scheduled bot checks upcoming sessions and posts a digest to Ops in Google Chat.",
+    impact: ["72h ahead", "Daily digest", "Auto retries"] }),
+
+  P({ slug: "noa-procurement", title: "NOA Procurement", role: INTERN, timeline: "Sep 2026",
+    card: ["Live stock vs par", "every movement counted"],
+    line: "BIN Card and Emergency Form for restaurant stock.",
+    goal: "Track restaurant stock with a running balance that is always up to date.",
+    features: ["Every stock movement updates a running balance against par stock",
+      "Emergency Form records urgent stock taken and deducts it straight away",
+      "Suppliers grouped by category",
+      "Monthly carry-forward and an Excel summary export"],
+    tags: ["React", "FastAPI", "PostgreSQL", "REST API"],
+    problem: "Stock was tracked on paper, so balances and urgent withdrawals were easy to miss.",
+    solution: "A digital BIN Card and Emergency Form, built end to end (UI, API and database).",
+    impact: ["End-to-end build", "Live balance", "Excel export"] }),
+
+  P({ slug: "wfh-wiki", title: "WFH Wiki", role: INTERN, timeline: "Sep – Oct 2026",
+    card: ["Answers with sources", "AI search over SOPs"],
+    line: "AI search over company SOPs and handbooks.",
+    goal: "Let staff find the right SOP section fast, with its source.",
+    features: ["Google Drive ingestion splits Word docs by heading and reads tables",
+      "RAG pipeline with embeddings, pgvector and reranking",
+      "Google-style search page with an AI Mode for typed questions",
+      "Book reader jumps to and highlights the matching section"],
+    tags: ["Python", "pgvector", "Embeddings", "Google Drive API", "React"],
+    problem: "Staff needed a faster way to find answers buried in long SOP documents.",
+    solution: "A wiki with retrieval-augmented AI search that always links back to the source section.",
+    impact: ["Scheduled sync", "Cited answers", "AI Mode"] }),
+
+  P({ slug: "hr-onboarding", title: "HR Onboarding", role: INTERN, timeline: "Oct – Nov 2026",
+    card: ["Secure welcome form", "expires in 7 days"],
+    line: "New hire dashboard and a secure Welcome Form.",
+    goal: "Collect new hire details and documents in a safe, simple way.",
+    features: ["Dashboard of new hires with a person in charge for each",
+      "Welcome Form link that expires after 7 days",
+      "Answers encrypted at rest",
+      "IC and photo uploads"],
+    tags: ["React", "FastAPI", "PostgreSQL", "Encryption"],
+    problem: "New hire details and documents needed a safer, clearer process.",
+    solution: "A dashboard plus an expiring, encrypted Welcome Form.",
+    impact: ["7-day link", "Encrypted answers", "Secure uploads"] }),
+
+  P({ slug: "smartsched", title: "SmartSched", role: "Final Year Project", timeline: "Mar – Aug 2026",
+    card: ["Tasks, auto-prioritised", "Final Year Project"],
+    line: "Final Year Project: an Android routine organiser for students.",
+    goal: "Help students organise tasks, timetables and reminders automatically.",
+    features: ["Auto-prioritises tasks with rule-based and priority scheduling",
+      "OCR and lightweight AI turn text, images and PDFs into timetables and events",
+      "Supabase login, cloud database and real-time sync"],
+    tags: ["Android", "Java", "Supabase", "OCR"],
+    problem: "Students juggle timetables, tasks and reminders across many places.",
+    solution: "An Android app that reads schedules from files and prioritises tasks automatically.",
+    impact: ["OCR import", "Auto priority", "Real-time sync"] })
+];
